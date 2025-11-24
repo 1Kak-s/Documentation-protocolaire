@@ -1,26 +1,71 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
+import { User } from './entities/user.entity';
 
 @Injectable()
 export class UsersService {
-  create(createUserDto: CreateUserDto) {
-    return 'This action adds a new user';
+  
+// Injection  User (pour accéder à la BDD)
+  constructor(
+    @InjectRepository(User)
+    private usersRepository: Repository<User>,
+  ) {}
+
+  // CREATE - Créer un nouvel utilisateur
+  async create(createUserDto: CreateUserDto): Promise<User> {
+    const user = this.usersRepository.create({
+      firstName: createUserDto.firstName,
+      name: createUserDto.name,
+      mail: createUserDto.mail,
+      passwordHash: createUserDto.password, // Hasher le mdp
+      birthDate: createUserDto.birthDate ? new Date(createUserDto.birthDate) : null,
+    });
+
+    // Save en BDD et return l'user créé
+    return await this.usersRepository.save(user);
   }
 
-  findAll() {
-    return `This action returns all users`;
+  // READ - Récupérer tous les utilisateurs
+  async findAll(): Promise<User[]> {
+    return await this.usersRepository.find();
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} user`;
+  // READ - Récupérer un utilisateur par son ID
+  async findOne(id: number): Promise<User> {
+    const user = await this.usersRepository.findOneBy({ id });
+    // Si l'utilisateur n'existe pas= erreur 404
+    if (!user) {
+      throw new NotFoundException(`Utilisateur avec l'ID ${id} non trouvé`);
+    }
+    return user;
   }
 
-  update(id: number, updateUserDto: UpdateUserDto) {
-    return `This action updates a #${id} user`;
+  // UPDATE - Mettre à jour un utilisateur
+
+  async update(id: number, updateUserDto: UpdateUserDto): Promise<User> {
+    // Récupérer l'utilisateur existant
+    const user = await this.findOne(id);
+
+    // Mettre à jour les champs fournis
+    if (updateUserDto.firstName) user.firstName = updateUserDto.firstName;
+    if (updateUserDto.name) user.name = updateUserDto.name;
+    if (updateUserDto.mail) user.mail = updateUserDto.mail;
+    if (updateUserDto.password) user.passwordHash = updateUserDto.password; // TODO: Hasher
+    if (updateUserDto.birthDate) user.birthDate = new Date(updateUserDto.birthDate);
+
+    // Sauvegarder les modifications
+    return await this.usersRepository.save(user);
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} user`;
+  // DELETE - Supprimer un utilisateur
+  async remove(id: number): Promise<void> {
+    // Vérifier que l'utilisateur existe
+    const user = await this.findOne(id);
+
+    // Supprimer l'utilisateur
+    await this.usersRepository.remove(user);
   }
 }
