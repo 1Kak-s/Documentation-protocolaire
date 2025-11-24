@@ -4,7 +4,7 @@ export class CreateUserDto {
 firstName: string;
 name: string;
 mail: string;
-passwordHash: string;
+password: string;
 birthDate?: Date;
 
 }

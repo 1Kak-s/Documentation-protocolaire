@@ -10,7 +10,7 @@ import { User } from './entities/user.entity';
 @Injectable()
 export class UsersService {
   
-// Injection  User (pour accéder à la BDD)
+  // Injection du repository User (pour accéder à la BDD)
   constructor(
     @InjectRepository(User)
     private usersRepository: Repository<User>,
@@ -18,15 +18,18 @@ export class UsersService {
 
   // CREATE - Créer un nouvel utilisateur
   async create(createUserDto: CreateUserDto): Promise<User> {
-    const user = this.usersRepository.create({
-      firstName: createUserDto.firstName,
-      name: createUserDto.name,
-      mail: createUserDto.mail,
-      passwordHash: createUserDto.password, // Hasher le mdp
-      birthDate: createUserDto.birthDate ? new Date(createUserDto.birthDate) : null,
-    });
+    // Créer une nouvelle instance de User
+    const user = new User();
+    user.firstName = createUserDto.firstName;
+    user.name = createUserDto.name;
+    user.mail = createUserDto.mail;
+    user.passwordHash = createUserDto.password; // TODO: Hasher le mot de passe
+    
+    if (createUserDto.birthDate) {
+      user.birthDate = new Date(createUserDto.birthDate);
+    }
 
-    // Save en BDD et return l'user créé
+    // Sauvegarder en BDD et retourner l'utilisateur créé
     return await this.usersRepository.save(user);
   }
 
@@ -38,15 +41,16 @@ export class UsersService {
   // READ - Récupérer un utilisateur par son ID
   async findOne(id: number): Promise<User> {
     const user = await this.usersRepository.findOneBy({ id });
-    // Si l'utilisateur n'existe pas= erreur 404
+    
+    // Si l'utilisateur n'existe pas, on lève une erreur 404
     if (!user) {
       throw new NotFoundException(`Utilisateur avec l'ID ${id} non trouvé`);
     }
+    
     return user;
   }
 
   // UPDATE - Mettre à jour un utilisateur
-
   async update(id: number, updateUserDto: UpdateUserDto): Promise<User> {
     // Récupérer l'utilisateur existant
     const user = await this.findOne(id);
@@ -66,7 +70,7 @@ export class UsersService {
   async remove(id: number): Promise<void> {
     // Vérifier que l'utilisateur existe
     const user = await this.findOne(id);
-
+    
     // Supprimer l'utilisateur
     await this.usersRepository.remove(user);
   }
