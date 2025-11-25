@@ -1,0 +1,14 @@
+# Node modules
+node_modules/
+package-lock.json
+
+# Environnement
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
