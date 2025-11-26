@@ -28,14 +28,14 @@ La documentation interactive est générée automatiquement avec Swagger.
 
 ## Technologies utilisées
 
-| Technologie | Version | Description |
-|-------------|---------|-------------|
-| Node.js | 18+ | Environnement d'exécution JavaScript |
-| NestJS | 10+ | Framework backend TypeScript |
-| TypeORM | 0.3+ | ORM pour la gestion de la base de données |
-| MariaDB | 10.11 | Base de données relationnelle |
-| Docker | 20+ | Conteneurisation de la base de données |
-| Swagger | 7+ | Documentation automatique de l'API |
+| Technologie | Version | Description                               |
+|-------------|---------|-------------------------------------------|
+| Node.js     | 18+     | Environnement d'exécution JavaScript      |
+| NestJS      | 10+     | Framework backend TypeScript              |
+| TypeORM     | 0.3+    | ORM pour la gestion de la base de données |
+| MariaDB     | 10.11   | Base de données relationnelle             |
+| Docker      | 20+     | Conteneurisation de la base de données    |
+| Swagger     | 7+      | Documentation automatique de l'API        |
 
 
 ## Prérequis
@@ -136,63 +136,95 @@ Cette interface permet de :
 - Tester les endpoints directement depuis le navigateur
 - Voir les codes de retour HTTP possibles
 
----
+
 
 ## Endpoints
 
 ### Utilisateurs
 
-| Méthode | Endpoint | Description | Code succès |
-|---------|----------|-------------|-------------|
+| Méthode | Endpoint   | Description                     | Code succès           |
+|---------|------------|---------------------------      |-----------------------|
 
-| POST | /users | Créer un utilisateur | 201 |
+| POST    | /users     | Créer un utilisateur            | 201                   |
 
-| GET | /users | Récupérer tous les utilisateurs | 200 |
+| GET     | /users     | Récupérer tous les utilisateurs | 200                   |
 
-| GET | /users/:id | Récupérer un utilisateur par ID | 200 |
+| GET     | /users/:id | Récupérer un utilisateur par ID | 200                   |
 
-| PUT | /users/:id | Modifier un utilisateur | 200 |
+| PUT     | /users/:id | Modifier un utilisateur         | 200                   |
 
-| DELETE | /users/:id | Supprimer un utilisateur | 204 |
+| DELETE  | /users/:id | Supprimer un utilisateur        | 204                   |
 
-### Exemples de requêtes
+### Tester l'API
+
+Pour tester les différentes routes de l'API, utilisez un client HTTP comme **Thunder Client** (extension VS Code) ou **Postman**.
+
+#### Configuration
+
+- **URL de base** : `http://localhost:3000`
+- **Header requis pour les requêtes POST/PUT** : `Content-Type: application/json`
+
+---
 
 #### Créer un utilisateur
-```bash
-curl -X POST http://localhost:3000/users \
-  -H "Content-Type: application/json" \
-  -d '{
+
+| Paramètre | Valeur                        |
+|-----------|-------------------------------|
+| Méthode   | `POST`                        |
+| URL       | `http://localhost:3000/users` |
+
+**Body (JSON)** :
+```json
+{
     "firstName": "Jean",
     "name": "Dupont",
     "mail": "jean.dupont@example.com",
     "password": "motdepasse123",
     "birthDate": "1990-01-01"
-  }'
+}
 ```
+
+---
 
 #### Récupérer tous les utilisateurs
-```bash
-curl http://localhost:3000/users
-```
+
+| Paramètre | Valeur |
+|-----------|--------|
+| Méthode   | `GET` |
+| URL       | `http://localhost:3000/users` |
+
+---
 
 #### Récupérer un utilisateur par ID
-```bash
-curl http://localhost:3000/users/1
-```
+
+| Paramètre | Valeur |
+|-----------|--------|
+| Méthode   | `GET` |
+| URL       | `http://localhost:3000/users/1` |
+
+---
 
 #### Modifier un utilisateur
-```bash
-curl -X PUT http://localhost:3000/users/1 \
-  -H "Content-Type: application/json" \
-  -d '{
-    "firstName": "Jean-Michel"
-  }'
+
+| Paramètre | Valeur |
+|-----------|--------|
+| Méthode   | `PUT` |
+| URL       | `http://localhost:3000/users/1` |
+
+**Body (JSON)** :
+```json
+{
+  "firstName": "Jean-Michel"
+}
 ```
 
+
 #### Supprimer un utilisateur
-```bash
-curl -X DELETE http://localhost:3000/users/1
-```
+
+| Paramètre | Valeur |
+|-----------|--------|
+| Méthode   | `DELETE` |
+| URL       | `http://localhost:3000/users/1` |
 
 
 
