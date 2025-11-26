@@ -1,93 +1,312 @@
-# Groupe de goeffi_m 1068366
+# API CRUD - DOCUMENTATION PROTOCOLAIRE
+
+API pour la gestion des utilisateurs, développée avec NestJS, TypeORM et MariaDB
+
+## Table des matières
+
+1. [Présentation](#présentation)
+2. [Technologies utilisées](#technologies-utilisées)
+3. [Prérequis](#prérequis)
+4. [Installation](#installation)
+5. [Lancer le projet](#lancer-le-projet)
+6. [Documentation API](#documentation-api)
+7. [Endpoints](#endpoints)
+8. [Structure du projet](#structure-du-projet)
+9. [Base de données](#base-de-données)
+10. [Arrêter le projet](#arrêter-le-projet)
+11. [Problèmes courants](#problèmes-courants)
+
+## Présentation
+
+Cette API permet de gérer les utilisateurs d'une application web avec les opérations CRUD :
+- Créer un utilisateur
+- Récupérer un ou plusieurs utilisateurs
+- Modifier un utilisateur
+- Supprimer un utilisateur
+
+La documentation interactive est générée automatiquement avec Swagger.
+
+## Technologies utilisées
+
+| Technologie | Version | Description |
+|-------------|---------|-------------|
+| Node.js | 18+ | Environnement d'exécution JavaScript |
+| NestJS | 10+ | Framework backend TypeScript |
+| TypeORM | 0.3+ | ORM pour la gestion de la base de données |
+| MariaDB | 10.11 | Base de données relationnelle |
+| Docker | 20+ | Conteneurisation de la base de données |
+| Swagger | 7+ | Documentation automatique de l'API |
 
 
+## Prérequis
 
-## Getting started
+Avant de commencer, assurez-vous d'avoir installé les outils suivants sur votre machine.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+### Node.js
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
-
+Vérifiez l'installation :
+```bash
+node --version
+npm --version
 ```
-cd existing_repo
-git remote add origin https://rendu-git.etna-alternance.net/module-10138/activity-54462/group-1068366.git
-git branch -M main
-git push -uf origin main
+
+Si Node.js n'est pas installé, téléchargez-le sur https://nodejs.org/
+
+### Docker
+
+Vérifiez l'installation :
+```bash
+docker --version
+docker-compose --version
 ```
 
-## Integrate with your tools
+Si Docker n'est pas installé sur Ubuntu :
+```bash
+sudo apt update
+sudo apt install docker.io docker-compose -y
+sudo usermod -aG docker $USER
+newgrp docker
+```
 
-- [ ] [Set up project integrations](https://rendu-git.etna-alternance.net/module-10138/activity-54462/group-1068366/-/settings/integrations)
-
-## Collaborate with your team
-
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+---
 
 ## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+### Etape 1 : Cloner le repository
+```bash
+git clone <url-du-repository>
+cd group-1068366
+```
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+### Etape 2 : Installer les dépendances
+```bash
+cd Backend
+npm install
+```
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+---
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+## Lancer le projet
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+Le projet nécessite deux composants : la base de données MariaDB et l'API NestJS.
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+### Etape 1 : Lancer la base de données
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+Depuis la racine du projet :
+```bash
+cd ~/group-1068366
+docker-compose up -d
+```
 
-## License
-For open source projects, say how it is licensed.
+Vérifiez que le conteneur est bien lancé :
+```bash
+docker-compose ps
+```
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+Vous devez voir le conteneur `user_api_mariadb` avec le statut `Up`.
+
+### Etape 2 : Lancer l'API
+
+Dans un nouveau terminal :
+```bash
+cd ~/group-1068366/Backend
+npm run start:dev
+```
+
+L'API est accessible sur `http://localhost:3000`.
+
+### Etape 3 : Accéder à la documentation
+
+Ouvrez votre navigateur et accédez à :
+```
+http://localhost:3000/api-docs
+```
+
+
+## Documentation API
+
+La documentation interactive Swagger est disponible à l'adresse suivante une fois l'API lancée :
+```
+http://localhost:3000/api-docs
+```
+
+Cette interface permet de :
+- Visualiser tous les endpoints disponibles
+- Consulter les paramètres attendus pour chaque requête
+- Tester les endpoints directement depuis le navigateur
+- Voir les codes de retour HTTP possibles
+
+---
+
+## Endpoints
+
+### Utilisateurs
+
+| Méthode | Endpoint | Description | Code succès |
+|---------|----------|-------------|-------------|
+
+| POST | /users | Créer un utilisateur | 201 |
+
+| GET | /users | Récupérer tous les utilisateurs | 200 |
+
+| GET | /users/:id | Récupérer un utilisateur par ID | 200 |
+
+| PUT | /users/:id | Modifier un utilisateur | 200 |
+
+| DELETE | /users/:id | Supprimer un utilisateur | 204 |
+
+### Exemples de requêtes
+
+#### Créer un utilisateur
+```bash
+curl -X POST http://localhost:3000/users \
+  -H "Content-Type: application/json" \
+  -d '{
+    "firstName": "Jean",
+    "name": "Dupont",
+    "mail": "jean.dupont@example.com",
+    "password": "motdepasse123",
+    "birthDate": "1990-01-01"
+  }'
+```
+
+#### Récupérer tous les utilisateurs
+```bash
+curl http://localhost:3000/users
+```
+
+#### Récupérer un utilisateur par ID
+```bash
+curl http://localhost:3000/users/1
+```
+
+#### Modifier un utilisateur
+```bash
+curl -X PUT http://localhost:3000/users/1 \
+  -H "Content-Type: application/json" \
+  -d '{
+    "firstName": "Jean-Michel"
+  }'
+```
+
+#### Supprimer un utilisateur
+```bash
+curl -X DELETE http://localhost:3000/users/1
+```
+
+
+
+## Base de données
+
+### Configuration
+
+| Paramètre | Valeur |
+|-----------|--------|
+| Host | localhost |
+| Port | 3306 |
+| Base de données | bdd |
+| Utilisateur | api_user |
+| Mot de passe | api_password |
+
+### Schéma de la table users
+
+| Champ | Type | Contraintes | Description |
+|-------|------|-------------|-------------|
+| id | INT | PRIMARY KEY, AUTO_INCREMENT | Identifiant unique |
+
+| first_name | VARCHAR(50) | NOT NULL | Prénom |
+
+| name | VARCHAR(50) | NOT NULL | Nom de famille |
+
+| mail | VARCHAR(100) | NOT NULL, UNIQUE | Adresse email |
+
+| password_hash | VARCHAR(255) | NOT NULL | Mot de passe hashé |
+
+| birth_date | DATE | NULL | Date de naissance |
+
+| created_at | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP | Date de création |
+
+| updated_at | TIMESTAMP | ON UPDATE CURRENT_TIMESTAMP | Date de modification |
+
+### Accéder à la base de données
+
+Pour accéder directement à MariaDB :
+```bash
+docker exec -it user_api_mariadb mysql -u api_user -papi_password bdd
+```
+
+Commandes utiles :
+```sql
+-- Voir toutes les tables
+SHOW TABLES;
+
+-- Voir la structure de la table User
+DESCRIBE User;
+
+-- Voir tous les utilisateurs
+SELECT * FROM User;
+```
+
+---
+
+## Arrêter le projet
+
+### Arrêter l'API
+
+Dans le terminal où l'API tourne, appuyez sur `Ctrl+C`.
+
+### Arrêter la base de données
+```bash
+cd ~/group-1068366
+docker-compose down
+```
+
+Pour supprimer également les données :
+```bash
+docker-compose down -v
+```
+
+---
+
+## Problèmes courants
+
+### Le port 3306 est déjà utilisé
+
+Un autre service utilise le port 3306. Solutions possibles :
+```bash
+# Arrêter MySQL/MariaDB local
+sudo systemctl stop mysql
+sudo systemctl stop mariadb
+
+# Puis relancer Docker
+docker-compose up -d
+```
+
+### Cannot find module
+
+Les dépendances ne sont pas installées. Lancez :
+```bash
+cd Backend
+npm install
+```
+
+### Connection refused sur localhost:3000
+
+L'API n'est pas lancée. Lancez :
+```bash
+cd Backend
+npm run start:dev
+```
+
+### La base de données ne se connecte pas
+
+Vérifiez que Docker est bien lancé :
+```bash
+docker-compose ps
+```
+
+Si le conteneur n'est pas lancé :
+```bash
+docker-compose up -d
+```
+
