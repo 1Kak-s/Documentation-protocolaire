@@ -300,7 +300,7 @@ return (
         <div className="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
             <h2 className="text-lg font-semibold mb-6 flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-white/40" />
-            Réponse
+            Réponse API
             </h2>
             
             {response ? (
@@ -346,7 +346,7 @@ return (
 
         {/* Quick reference */}
         <div className="mt-12 p-6 rounded-2xl bg-white/5 border border-white/10">
-        <h3 className="font-semibold mb-4">Référence rapide des endpoints</h3>
+        <h3 className="font-semibold mb-4">Référence  endpoints</h3>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 font-mono text-sm">
             <div className="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20">
             <span className="text-emerald-400 font-bold">GET</span>
