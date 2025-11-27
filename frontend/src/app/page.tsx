@@ -1,5 +1,5 @@
 
-import Spline from '@splinetool/react-spline/next';
+import SplineScene from '@/components/SplineScene';
 
 export default function Home() {
   return (
@@ -9,10 +9,11 @@ export default function Home() {
         
         {/* Spline 3D en arrière-plan */}
         <div className="absolute inset-0 z-0">
-          <Spline scene="https://prod.spline.design/6PTbKPq7OIDz85Vt/scene.splinecode" />
+          <SplineScene />
         </div>
         
         <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-slate-900/40 z-10" />
+        
         
         {/* Boutons */}
         <div className="relative z-20 text-center px-6 mt-50 max-w-4xl">
