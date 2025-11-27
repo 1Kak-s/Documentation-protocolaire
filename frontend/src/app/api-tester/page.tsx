@@ -22,7 +22,7 @@ status: number;
 }
 
 export default function ApiTester() {
-const [activeTab, setActiveTab] = useState<'GET' | 'POST' | 'PATCH' | 'DELETE'>('GET');
+const [activeTab, setActiveTab] = useState<'GET' | 'POST' | 'PUT' | 'DELETE'>('GET');
 const [response, setResponse] = useState<ApiResponse | null>(null);
 const [loading, setLoading] = useState(false);
 
@@ -61,14 +61,14 @@ const executeRequest = async () => {
             })
         });
         break;
-        case 'PATCH':
+        case 'PUT':
         if (!userId) {
             setResponse({ success: false, error: 'ID requis pour modifier', status: 400 });
             setLoading(false);
             return;
         }
         res = await fetch(`${API_URL}/${userId}`, {
-            method: 'PATCH',
+            method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(
             Object.fromEntries(
@@ -109,7 +109,7 @@ const executeRequest = async () => {
 const tabs = [
     { method: 'GET' as const, color: 'from-emerald-500 to-teal-600', desc: 'Récupérer' },
     { method: 'POST' as const, color: 'from-blue-500 to-indigo-600', desc: 'Créer' },
-    { method: 'PATCH' as const, color: 'from-amber-500 to-orange-600', desc: 'Modifier' },
+    { method: 'PUT' as const, color: 'from-amber-500 to-orange-600', desc: 'Modifier' },
     { method: 'DELETE' as const, color: 'from-rose-500 to-red-600', desc: 'Supprimer' }
 ];
 
@@ -203,7 +203,7 @@ return (
                 )}
             </div>
 
-              {/* ID field for GET one, PATCH, DELETE */}
+              {/* ID field for GET one, PUT, DELETE */}
             {activeTab !== 'POST' && (
                 <div className="mb-4">
                 <label className="block text-sm text-white/60 mb-2">
@@ -219,8 +219,8 @@ return (
                 </div>
             )}
 
-              {/* Form fields for POST and PATCH */}
-            {(activeTab === 'POST' || activeTab === 'PATCH') && (
+              {/* Form fields for POST and PUT */}
+            {(activeTab === 'POST' || activeTab === 'PUT') && (
                 <div className="space-y-4">
                 <div className="grid grid-cols-2 gap-4">
                     <div>
@@ -364,7 +364,7 @@ return (
             <p className="text-xs text-white/40 mt-1">Crée un utilisateur</p>
             </div>
             <div className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/20">
-            <span className="text-amber-400 font-bold">PATCH</span>
+            <span className="text-amber-400 font-bold">PUT</span>
             <span className="text-white/60"> /users/:id</span>
             <p className="text-xs text-white/40 mt-1">Modifie un utilisateur</p>
             </div>

@@ -10,7 +10,8 @@ async function bootstrap() {
    // Active CORS pour permettre les requêtes depuis le frontend
   app.enableCors({
     origin: 'http://localhost:3001', // ton frontend
-    methods: ['GET', 'POST', 'PATCH', 'DELETE'],
+    methods: ['GET', 'POST', 'PUT', 'DELETE'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
     credentials: true,
   });
 
