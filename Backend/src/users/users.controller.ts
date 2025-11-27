@@ -34,7 +34,16 @@ export class UsersController {
     return this.usersService.create(createUserDto);
   }
 
-  // GET /users - Récupérer tous les utilisateurs
+
+    // GET /users - Récupérer tous les utilisateurs
+  @Get()
+  @ApiOperation({ summary: 'Récupérer tous les utilisateurs' })
+  @ApiResponse({ status: 200, description: 'Utilisateurs récupérés avec succès.' })
+  findAll() {
+    return this.usersService.findAll();
+  }
+
+  // GET /users/:id - Récupérer un utilisateur
   @Get(':id')
   @ApiOperation({ summary: 'Récupérer un utilistateur par son ID' })
   @ApiParam({ name: 'id', description: 'ID de l\'utilisateur', example: 1 })
@@ -43,7 +52,6 @@ export class UsersController {
   findOne(@Param('id') id: string) {
     return this.usersService.findOne(+id);
   }
-
 
   // PUT /users/:id - Mettre à jour un utilisateur
   @Put(':id')
