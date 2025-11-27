@@ -7,6 +7,7 @@ import {
   Param, 
   Delete,
   Put,
+  Patch,
   HttpCode,
   HttpStatus 
 } from '@nestjs/common';
