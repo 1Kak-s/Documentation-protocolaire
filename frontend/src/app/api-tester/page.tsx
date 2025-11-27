@@ -136,7 +136,7 @@ return (
             className="flex items-center gap-3 group"
         >
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center">
-            <span className="text-xl">◈</span>
+            <span className="text-l">API</span>
             </div>
             <div>
             <h1 className="font-bold tracking-tight">ETNA API</h1>
