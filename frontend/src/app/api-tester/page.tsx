@@ -229,7 +229,7 @@ return (
                         type="text"
                         value={formData.firstName}
                         onChange={(e) => setFormData({...formData, firstName: e.target.value})}
-                        placeholder="Jean"
+                        placeholder="Emmanuel"
                         className="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 focus:border-purple-500/50 focus:outline-none focus:ring-2 focus:ring-purple-500/20 transition-all"
                     />
                     </div>
@@ -239,7 +239,7 @@ return (
                         type="text"
                         value={formData.name}
                         onChange={(e) => setFormData({...formData, name: e.target.value})}
-                        placeholder="Dupont"
+                        placeholder="Macron"
                         className="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 focus:border-purple-500/50 focus:outline-none focus:ring-2 focus:ring-purple-500/20 transition-all"
                     />
                     </div>
@@ -251,7 +251,7 @@ return (
                     type="email"
                     value={formData.mail}
                     onChange={(e) => setFormData({...formData, mail: e.target.value})}
-                    placeholder="jean.dupont@email.com"
+                    placeholder="Emmanuel.macron@email.com"
                     className="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 focus:border-purple-500/50 focus:outline-none focus:ring-2 focus:ring-purple-500/20 transition-all"
                     />
                 </div>
