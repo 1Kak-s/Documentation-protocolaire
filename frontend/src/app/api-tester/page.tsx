@@ -3,6 +3,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import MiniRobot from '@/components/MiniRobot';
 
 interface User {
 id: number;
@@ -370,6 +371,7 @@ return (
         </div>
         </div>
     </div>
+    <MiniRobot />
     </main>
 );
 }
