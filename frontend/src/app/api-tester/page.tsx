@@ -147,7 +147,7 @@ return (
         </Link>
         
         <a 
-            href="http://localhost:3000/api-docs"
+            href="http://localhost:3001/api-docs"
             target="_blank"
             rel="noopener noreferrer"
             className="px-4 py-2 text-sm border border-white/20 rounded-lg hover:bg-white/10 transition-colors"
