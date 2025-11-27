@@ -207,7 +207,7 @@ return (
             {activeTab !== 'POST' && (
                 <div className="mb-4">
                 <label className="block text-sm text-white/60 mb-2">
-                    ID Utilisateur {activeTab === 'GET' ? '(optionnel - vide = tous)' : '(requis)'}
+                    ID Utilisateur {activeTab === 'GET' ? '(vide = tous les users)' : '(requis)'}
                 </label>
                 <input
                     type="text"
