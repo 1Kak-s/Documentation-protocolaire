@@ -327,3 +327,15 @@ Vérifiez votre connexion internet (Spline charge les assets depuis ses serveurs
 cd frontend
 npm install @splinetool/react-spline
 ```
+
+### Pour modifier les robots
+
+Si vous souhaitez modifier les robots :
+
+Page d'acceuil : https://prod.spline.design/6PTbKPq7OIDz85Vt/scene.splinecode
+
+API-tester : https://prod.spline.design/mWMrFm-EiIrQ3o4X/scene.splinecode
+
+Après vos modifications il vous suffit juste de cliquer sur "Export" puis sur "Update Code Export". 
+
+Après ça, vous n'avez plus qu'à raffraichir la page pour voir vos modifications.

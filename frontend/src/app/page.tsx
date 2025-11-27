@@ -13,7 +13,7 @@ export default function Home() {
       <div className="fixed bottom-32 left-0 right-0 flex justify-center gap-4 pointer-events-none">
         <Link 
           href="/api-tester"
-          className="pointer-events-auto px-8 py-3 bg-purple-600 hover:bg-purple-700 text-white rounded-full font-medium transition-all hover:scale-105"
+          className="pointer-events-auto px-8 py-3 bg-gradient-to-r from-purple-600 to-purple-800 hover:from-purple-700 hover:to-purple-900 text-white rounded-full font-medium transition-all hover:scale-105"
         >
           Commencer
         </Link>
