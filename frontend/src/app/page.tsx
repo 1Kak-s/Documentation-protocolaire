@@ -1,32 +1,27 @@
-
 import SplineScene from '@/components/SplineScene';
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
-      {/* Hero Section avec Spline */}
-      <section className="relative h-screen flex items-center justify-center overflow-hidden">
-        
-        {/* Spline 3D en arrière-plan */}
-        <div className="absolute inset-0 z-0">
-          <SplineScene />
-        </div>
-        
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-slate-900/40 z-10" />
-        
-        
-        {/* Boutons */}
-        <div className="relative z-20 text-center px-6 mt-50 max-w-4xl">
-          <div className="flex gap-4 justify-center">
-            <button className="px-15 py-3  bg-purple-600 hover:bg-purple-700 text-white rounded-full font-medium transition-all hover:scale-105">
-              Commencer
-            </button>
-            <button className="px-15 py-3 border border-white/30 hover:border-white/60 text-white rounded-full font-medium transition-all hover:bg-white/10">
-              Documentation
-            </button>
-          </div>
-        </div>
-      </section>
+    <main className="relative min-h-screen">
+      {/* Spline prend tout l'écran */}
+      <div className="fixed inset-0">
+        <SplineScene />
+      </div>
+      
+      {/* Boutons */}
+      <div className="fixed bottom-32 left-0 right-0 flex justify-center gap-4 pointer-events-none">
+        <button className="pointer-events-auto px-8 py-3 bg-purple-600 hover:bg-purple-700 text-white rounded-full font-medium transition-all hover:scale-105">
+          Commencer
+        </button>
+        <a 
+          href="http://localhost:3000/api-docs" 
+          target="_blank"
+          rel="noopener noreferrer"
+          className="pointer-events-auto px-8 py-3 border border-white/30 hover:border-white/60 text-white rounded-full font-medium transition-all hover:bg-white/10 backdrop-blur-sm"
+        >
+          Documentation
+        </a>
+      </div>
     </main>
   );
 }
