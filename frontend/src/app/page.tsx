@@ -1,4 +1,5 @@
 import SplineScene from '@/components/SplineScene';
+import Link from 'next/link';
 
 export default function Home() {
   return (
@@ -10,9 +11,12 @@ export default function Home() {
       
       {/* Boutons */}
       <div className="fixed bottom-32 left-0 right-0 flex justify-center gap-4 pointer-events-none">
-        <button className="pointer-events-auto px-8 py-3 bg-purple-600 hover:bg-purple-700 text-white rounded-full font-medium transition-all hover:scale-105">
+        <Link 
+          href="/api-tester"
+          className="pointer-events-auto px-8 py-3 bg-purple-600 hover:bg-purple-700 text-white rounded-full font-medium transition-all hover:scale-105"
+        >
           Commencer
-        </button>
+        </Link>
         <a 
           href="http://localhost:3000/api-docs" 
           target="_blank"
