@@ -9,7 +9,7 @@ async function bootstrap() {
 
    // Active CORS pour permettre les requêtes depuis le frontend
   app.enableCors({
-    origin: 'http://localhost:3001', // ton frontend
+    origin: 'http://localhost:3000', // ton frontend
     methods: ['GET', 'POST', 'PUT', 'DELETE'],
     allowedHeaders: ['Content-Type', 'Authorization'],
     credentials: true,
@@ -26,9 +26,9 @@ async function bootstrap() {
   const document = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('api-docs', app, document);
 
-  await app.listen(3000);
+  await app.listen(3001);
 
-  console.log('API lancée sur http://localhost:3000');
-  console.log('Documentation Swagger disponible sur http://localhost:3000/api-docs');
+  console.log('API lancée sur http://localhost:3001');
+  console.log('Documentation Swagger disponible sur http://localhost:3001/api-docs');
 }
 bootstrap();

@@ -36,7 +36,7 @@ const [formData, setFormData] = useState({
     birthDate: ''
 });
 
-const API_URL = 'http://localhost:3000/users';
+const API_URL = 'http://localhost:3001/users';
 
 const executeRequest = async () => {
     setLoading(true);

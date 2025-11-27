@@ -18,7 +18,7 @@ export default function Home() {
           Commencer
         </Link>
         <a 
-          href="http://localhost:3000/api-docs" 
+          href="http://localhost:3001/api-docs" 
           target="_blank"
           rel="noopener noreferrer"
           className="pointer-events-auto px-8 py-3 border border-white/30 hover:border-white/60 text-white rounded-full font-medium transition-all hover:bg-white/10 backdrop-blur-sm"
