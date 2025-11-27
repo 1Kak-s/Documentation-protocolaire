@@ -7,6 +7,13 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
+   // Active CORS pour permettre les requêtes depuis le frontend
+  app.enableCors({
+    origin: 'http://localhost:3001', // ton frontend
+    methods: ['GET', 'POST', 'PATCH', 'DELETE'],
+    credentials: true,
+  });
+
   // Configuration Swagger
   const config = new DocumentBuilder()
     .setTitle('API Gestion des Utilisateurs')
