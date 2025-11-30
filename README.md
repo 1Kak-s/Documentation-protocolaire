@@ -1,6 +1,6 @@
 # API CRUD - DOCUMENTATION PROTOCOLAIRE
 
-API pour la gestion des utilisateurs, développée avec NestJS, TypeORM et MariaDB, accompagnée d'une interface frontend moderne en Next.js.
+API pour la gestion des utilisateurs, développée avec NestJS, TypeORM et MariaDB et  d'une interface frontend en Next.js.
 
 
 ## Présentation
@@ -92,16 +92,8 @@ Le projet nécessite trois composants : la base de données MariaDB, l'API NestJ
 
 Depuis la racine du projet :
 ```bash
-cd ~/group-1068366
 docker-compose up -d
 ```
-
-Vérifiez que le conteneur est bien lancé :
-```bash
-docker-compose ps
-```
-
-Vous devez voir le conteneur `user_api_mariadb` avec le statut `Up`.
 
 ### Etape 2 : Lancer l'API backend
 
@@ -154,63 +146,8 @@ Cette interface permet de visualiser tous les endpoints disponibles, consulter l
 | PUT     | /users/:id | Modifier un utilisateur         | 200         |
 | DELETE  | /users/:id | Supprimer un utilisateur        | 204         |
 
-### Exemples de requêtes
-
-#### Créer un utilisateur
-
-```
-POST http://localhost:3000/users
-Content-Type: application/json
-```
-
-Body :
-```json
-{
-    "firstName": "Jean",
-    "name": "Dupont",
-    "mail": "jean.dupont@example.com",
-    "password": "motdepasse123",
-    "birthDate": "1990-01-01"
-}
-```
-
-#### Récupérer tous les utilisateurs
-
-```
-GET http://localhost:3000/users
-```
-
-#### Récupérer un utilisateur par ID
-
-```
-GET http://localhost:3000/users/1
-```
-
-#### Modifier un utilisateur
-
-```
-PUT http://localhost:3000/users/1
-Content-Type: application/json
-```
-
-Body :
-```json
-{
-  "firstName": "Dourdan"
-}
-```
-
-#### Supprimer un utilisateur
-
-```
-DELETE http://localhost:3000/users/1
-```
 
 ## Frontend
-
-### Page d'accueil
-
-La page d'accueil présente une animation 3D interactive créée avec Spline, représentant un robot mascotte du projet. Deux boutons permettent d'accéder au testeur d'API ou à la documentation Swagger.
 
 ### API Tester
 
@@ -236,13 +173,6 @@ L'interface `/api-tester` permet de tester directement les endpoints de l'API de
 Pour accéder directement à MariaDB :
 ```bash
 docker exec -it user_api_mariadb mysql -u api_user -papi_password bdd
-```
-
-Commandes utiles :
-```sql
-SHOW TABLES;
-DESCRIBE User;
-SELECT * FROM User;
 ```
 
 ## Arrêter le projet
@@ -277,48 +207,6 @@ sudo systemctl stop mariadb
 docker-compose up -d
 ```
 
-### Le port 3001 est déjà utilisé
-
-Le frontend ne peut pas démarrer car le port est occupé :
-```bash
-lsof -i :3001
-kill -9 <PID>
-```
-
-### Cannot find module
-
-Les dépendances ne sont pas installées :
-```bash
-cd Backend && npm install
-cd ../frontend && npm install
-```
-
-### Connection refused sur localhost:3000
-
-L'API n'est pas lancée :
-```bash
-cd Backend
-npm run start:dev
-```
-
-### Erreur CORS depuis le frontend
-
-Le backend bloque les requêtes du frontend. Vérifiez que CORS est activé dans `Backend/src/main.ts` :
-```typescript
-app.enableCors({
-  origin: 'http://localhost:3001',
-  methods: ['GET', 'POST', 'PATCH', 'DELETE'],
-  credentials: true,
-});
-```
-
-### La base de données ne se connecte pas
-
-Vérifiez que Docker est bien lancé :
-```bash
-docker-compose ps
-docker-compose up -d
-```
 
 ### Le robot 3D Spline ne s'affiche pas
 
